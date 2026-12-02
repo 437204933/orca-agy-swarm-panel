@@ -1,0 +1,114 @@
+{
+  "manifestVersion": 2,
+  "id": "agy-swarm-panel",
+  "name": "AgY Swarm Panel",
+  "version": "0.1.0",
+  "description": "Live Google Antigravity (AgY) Swarm monitor in Orca's right sidebar with Overview, Members, Live Transcript, and Board.",
+  "author": {
+    "name": "437204933",
+    "url": "https://github.com/437204933"
+  },
+  "repository": "https://github.com/437204933/orca-agy-swarm-panel",
+  "homepage": "https://github.com/437204933/orca-agy-swarm-panel",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "history:read"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "swarm",
+        "title": "AgY Swarm",
+        "icon": {
+          "path": "M12 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM5.5 15a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM18.5 15a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM10.4 8.5 7.1 15.5M13.6 8.5l3.3 7M8 17.5h8",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "src/panel.ts",
+        "ui": "html"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "swarm-status",
+        "icon": "layers",
+        "text": "Swarm",
+        "tooltip": "Open AgY Swarm Panel",
+        "command": "agySwarm.openPanel"
+      }
+    ],
+    "commands": [
+      {
+        "id": "agySwarm.openPanel",
+        "title": "AgY Swarm: Open Panel",
+        "when": "global"
+      },
+      {
+        "id": "agySwarm.refresh",
+        "title": "AgY Swarm: Refresh Now",
+        "when": "global"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "autoOpenOnSwarmStart",
+        "title": "Auto-Open Panel When Swarm Starts",
+        "description": "Automatically open the right-sidebar AgY Swarm panel once when an active Swarm is detected in the focused workspace.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "hideStatusBarWhenInactive",
+        "title": "Hide Status Bar Item When No Active Swarm",
+        "description": "Hide the bottom status bar Swarm indicator when the focused workspace has no active AgY Swarm.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "pollIntervalMs",
+        "title": "Refresh Interval (ms)",
+        "description": "Fallback polling interval (in milliseconds) for Swarm file updates alongside fs.watch.",
+        "type": "integer",
+        "default": 2000,
+        "minimum": 1000,
+        "maximum": 15000
+      },
+      {
+        "key": "extraBrainPaths",
+        "title": "Extra AgY Brain Directories",
+        "description": "Comma-separated extra AgY brain root directories to scan in addition to default CLI and Orca ACP paths.",
+        "type": "string",
+        "default": "",
+        "placeholder": "/path/to/brain1,/path/to/brain2"
+      }
+    ]
+  }
+}

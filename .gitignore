@@ -1,0 +1,4 @@
+node_modules/
+.orca/
+.agents/
+.DS_Store
